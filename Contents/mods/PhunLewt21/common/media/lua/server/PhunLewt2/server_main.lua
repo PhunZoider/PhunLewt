@@ -78,8 +78,9 @@ end
 function Core.removeItemsFromContainer(container, isZed)
 
     -- OnFillContainer can fire with an ItemPickerJava$ItemPickerContainer (or another
-    -- non-ItemContainer wrapper) which has none of the methods used below.
-    if not container or not container.getSourceGrid or not container.getParent or not container.getItems then
+    -- non-ItemContainer wrapper). That class isn't exposed to Lua, so even indexing it
+    -- (container.getSourceGrid) throws -- check the type with instanceof instead.
+    if not container or not instanceof(container, "ItemContainer") then
         return
     end
 
