@@ -34,7 +34,7 @@ function ISAdminPanelUI:create()
     local x = UI_BORDER_SPACING + 1;
     local y = FONT_HGT_MEDIUM + UI_BORDER_SPACING * 2 + 1;
 
-    self.showPhunLewtConfigs = ISButton:new(x, y, btnWid, BUTTON_HGT, "** PhunLewt **", self, showPhunLewtConfigs);
+    self.showPhunLewtConfigs = ISButton:new(x, y, btnWid, BUTTON_HGT, "PhunLewt", self, showPhunLewtConfigs);
     self.showPhunLewtConfigs.internal = "";
     self.showPhunLewtConfigs:initialise();
     self.showPhunLewtConfigs:instantiate();
