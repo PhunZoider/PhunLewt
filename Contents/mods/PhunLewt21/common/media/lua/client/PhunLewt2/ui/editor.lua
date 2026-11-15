@@ -14,7 +14,7 @@ function UI.open(player, data)
     local playerIndex = player:getPlayerNum()
     local core = getCore()
     local width = 600 * tools.FONT_SCALE
-    local height = 500 * tools.FONT_SCALE
+    local height = 560 * tools.FONT_SCALE
 
     local x = (core:getScreenWidth() - width) / 2
     local y = (core:getScreenHeight() - height) / 2
@@ -187,6 +187,41 @@ function UI:createChildren()
 
     y = y + lbl.height + padding
 
+    lbl = tools.getLabel(getText("IGUI_PhunLewt_Max_Items"), padding, y)
+    txt = tools.getTextbox(tostring(self.data.max or ""), getText("IGUI_PhunLewt_Max_Items_Tooltip"),
+        self.width - 200 - padding, y, 200);
+    self.controls.lblMax = lbl
+    self.controls.max = txt
+    self:addChild(lbl);
+    self:addChild(txt)
+
+    y = y + lbl.height + padding
+
+    -- three states so a config can still inherit: blank = inherit (yes at the root)
+    lbl = tools.getLabel(getText("IGUI_PhunLewt_Protect_Worn"), padding, y)
+    self.controls.lblProtectWorn = lbl
+    self:addChild(lbl);
+    self.controls.protectworn = ISComboBox:new(self.width - 200 - padding, y, 200, tools.FONT_HGT_SMALL + 4, self)
+    self.controls.protectworn:initialise()
+    self.controls.protectworn:instantiate()
+    self.controls.protectworn:setAnchorRight(true);
+    self.controls.protectworn:addOption("")
+    self.controls.protectworn:addOption(getText("IGUI_PhunLewt_Yes"))
+    self.controls.protectworn:addOption(getText("IGUI_PhunLewt_No"))
+    if self.data.protectworn == true then
+        self.controls.protectworn.selected = 2
+    elseif self.data.protectworn == false then
+        self.controls.protectworn.selected = 3
+    else
+        self.controls.protectworn.selected = 1
+    end
+    self.controls.protectworn:setToolTipMap({
+        defaultTooltip = getText("IGUI_PhunLewt_Protect_Worn_Tooltip")
+    })
+    self:addChild(self.controls.protectworn)
+
+    y = y + self.controls.protectworn.height + padding
+
     local inheritsTitle = ISLabel:new(padding, y, tools.FONT_HGT_SMALL, getText("IGUI_PhunLewt_InheritFrom"), 1, 1, 1,
         1, UIFont.Small, true);
     inheritsTitle:initialise();
@@ -286,6 +321,15 @@ function UI:onOK()
     data.hours = tonumber(self.controls.hours:getText()) or nil
     data.default = tonumber(self.controls.default:getText()) or nil
     data.onempty = self.controls.onempty:getText() or nil
+    data.max = tonumber(self.controls.max:getText()) or nil
+    local pw = self.controls.protectworn.selected
+    if pw == 2 then
+        data.protectworn = true
+    elseif pw == 3 then
+        data.protectworn = false
+    else
+        data.protectworn = nil
+    end
 
     data.items = self.controls.items.data.items
     data.categories = self.controls.categories.data.categories
