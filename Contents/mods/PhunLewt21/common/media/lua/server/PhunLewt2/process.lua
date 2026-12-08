@@ -86,6 +86,9 @@ function Core:getSavedData()
 
     -- load Lua/PhunLewt.json data into ModData
     local data = {}
+    -- 42.23: copy every file this mod reads into mod storage before reading
+    -- any of them. Nothing before 42.23.
+    Core.tools.migrateStorage({Core.consts.luaDataFileName, Core.consts.legacyLuaDataFileName})
     local d = Core.tools.loadTable(Core.consts.luaDataFileName)
     Core.defaults = (d and d.defaults) or {}
     if d == nil then
@@ -93,14 +96,14 @@ function Core:getSavedData()
         -- no longer be read by the game. Point admins at the converter rather than
         -- silently starting up with no customisations.
         if Core.tools.fileExists(Core.consts.legacyLuaDataFileName) then
-            print("PhunLewt: found pre-42.20.4 config at ./lua/" .. Core.consts.legacyLuaDataFileName ..
-                      " but no ./lua/" .. Core.consts.luaDataFileName)
+            print("PhunLewt: found pre-42.20.4 config at " ..
+                      Core.tools.storageReadPaths(Core.consts.legacyLuaDataFileName) .. " but no " ..
+                      Core.consts.luaDataFileName)
             print("PhunLewt: build 42.20.4 removed loadstring, so .txt configs can no longer be loaded")
             print("PhunLewt: convert it at https://phunzoider.github.io/PhunZones/converter/ then save the")
-            print("PhunLewt: result as ./lua/" .. Core.consts.luaDataFileName ..
-                      " beside the old file and restart")
+            print("PhunLewt: result as " .. Core.tools.storagePath(Core.consts.luaDataFileName) .. " and restart")
         else
-            print("PhunLewt: missing ./lua/" .. Core.consts.luaDataFileName ..
+            print("PhunLewt: missing " .. Core.tools.storageReadPaths(Core.consts.luaDataFileName) ..
                       ", this is normal if you haven't modified any zones")
         end
         ModData.add(Core.name, {})
@@ -196,13 +199,15 @@ function Core:getSavedData()
             end
             -- re-save
             Core.tools.saveTable(Core.consts.luaDataFileName, newStruct)
-            print("PhunLewt: converted legacy ./lua/" .. Core.consts.luaDataFileName .. " to new format")
+            print("PhunLewt: converted legacy " .. Core.tools.storagePath(Core.consts.luaDataFileName) ..
+                      " to new format")
             d = newStruct
         end
         ModData.add(Core.name, d.data or {})
-        print("PhunLewt: loaded customisations from ./lua/" .. Core.consts.luaDataFileName)
+        print("PhunLewt: loaded customisations from " .. Core.tools.storageReadPaths(Core.consts.luaDataFileName))
     elseif d.data == nil then
-        print("PhunLewt: Unexpected format of ./lua/" .. Core.consts.luaDataFileName .. ", cannot load data")
+        print("PhunLewt: Unexpected format of " .. Core.tools.storageReadPaths(Core.consts.luaDataFileName) ..
+                  ", cannot load data")
         ModData.add(Core.name, {})
     end
     data = ModData.get(Core.name)
