@@ -35,6 +35,16 @@ IGUI_EN = {
 
     IGUI_PhunLewt_Hours_To_Full = "Hours Till Full"
     IGUI_PhunLewt_Hours_To_Full_tooltip = "Number of game hours until full reduction applies. eg if the reduction value is set to 50% and this value is 240 (10 game days), then for the first hour, there is no reduction. By the time we are on day 5 (120 hours which is half way to your 240 value) the reduction is an effective 25%. Leave blank or 0 to ignore."
+    IGUI_PhunLewt_Max_Items = "Max Items"
+    IGUI_PhunLewt_Max_Items_Tooltip = "Maximum number of items left in a container after reduction. If more survive, random extras are removed. Bags count as one item and their contents are capped separately. Worn/attached zed items do not count. Leave blank to inherit, 0 for no limit. Note: if this is below the sandbox Max Items For Loot Respawn, capped containers remain eligible to respawn."
+    IGUI_PhunLewt_Protect_Worn = "Protect Worn Items"
+    IGUI_PhunLewt_Protect_Worn_Tooltip = "Zeds only. When Yes, worn clothing and attached items are never removed and do not count toward Max Items. Leave blank to inherit (Yes if nothing sets it)."
+    IGUI_PhunLewt_Yes = "Yes"
+    IGUI_PhunLewt_No = "No"
+    IGUI_PhunLewt_LewtMax = "Lewt Max Items"
+    IGUI_PhunLewt_LewtMax_tooltip = "Maximum items per container in this zone. Overrides the config value. Reset to use the config, 0 for no limit."
+    IGUI_PhunLewt_ZedLewtMax = "Zed Lewt Max Items"
+    IGUI_PhunLewt_ZedLewtMax_tooltip = "Maximum loot items per zed in this zone, excluding protected worn/attached items. Overrides the config value. Reset to use the config, 0 for no limit."
     IGUI_PhunLewt_Category_Header = "Category"
     IGUI_PhunLewt_Reduction_Percent = "%"
 

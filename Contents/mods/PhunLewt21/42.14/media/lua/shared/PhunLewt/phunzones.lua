@@ -63,6 +63,22 @@ Events[Core.events.OnReady].Add(function()
             end
         }
 
+        PZ.fields.lewtmax = {
+            label = "IGUI_PhunLewt_LewtMax",
+            type = "int",
+            tooltip = "IGUI_PhunLewt_LewtMax_tooltip",
+            group = "PhunLewt",
+            order = 102
+        }
+
+        PZ.fields.zlewtmax = {
+            label = "IGUI_PhunLewt_ZedLewtMax",
+            type = "int",
+            tooltip = "IGUI_PhunLewt_ZedLewtMax_tooltip",
+            group = "PhunLewt",
+            order = 202
+        }
+
     else
         print("[PhunLewt] PhunZones2 not detected, using default zone data for PhunLewt")
     end

@@ -9,6 +9,10 @@ Admin customisations made in the PhunLewt editor are stored as JSON:
 - Single-player: `<zomboid directory>/Lua/PhunLewt.json`
 - Multiplayer: `<zomboid directory>/Server/<server-name>/Lua/PhunLewt.json` (server only — clients never hold this file)
 
+From build 42.23 the file lives in `<zomboid directory>/mod_storage/phunlewt2.1/PhunLewt.json` instead. The first time PhunLewt starts on 42.23 it copies an existing `Lua/PhunLewt.json` there, says so in the log, and uses that copy from then on. The old file is left in place but is no longer read, so edit the `mod_storage` copy by hand. The copies made are listed in `mod_storage/phunlewt2.1/storage_migrated.txt`.
+
+Going back to a build before 42.23: copy `PhunLewt.json` from `mod_storage/phunlewt2.1/` back into `Lua/` first. Older builds only read `Lua/`, so without that they load the file as it was before the move.
+
 The file is written whenever configs are saved, and read once on load into `ModData`. Static data shipped with the mod is still plain Lua loaded through `require`; only this mutable admin file is JSON.
 
 ## Migrating from `PhunLewt.txt` (Build 42.20.4)
